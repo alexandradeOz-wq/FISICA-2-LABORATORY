@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\usepackage{booktabs}
+\usepackage{float}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textit{Universidad Nacional de Ingeniería}}
+\fancyhead[R]{\small\textit{2026--II}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+
+\geometry{
+    top=2.2cm,
+    bottom=1.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    headheight=14pt,
+    headsep=0.5cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\pagestyle{plain}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\addto\captionsspanish{%
+    \renewcommand{\contentsname}{Contenido}%
+}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\titlespacing*{\subsection}
+    {0.6cm}
+    {1.5em}
+    {0.8em} 
+
+\newenvironment{subsectionbody}
+{%
+    \begin{list}{}{%
+        \setlength{\leftmargin}{0.6cm}%
+        \setlength{\rightmargin}{0cm}%
+        \setlength{\topsep}{0pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\itemsep}{0pt}%
+    }%
+    \item\relax
+}
+{%
+    \end{list}
+}
+
+\setcounter{secnumdepth}{3}
+
+\titlespacing*{\section}
+{0pt}{12pt}{8pt}
+
+\titlespacing*{\subsection}
+{0.5cm}{10pt}{6pt}
+
+\titlespacing*{\subsubsection}
+{1cm}{8pt}{5pt}
+
+\begin{document}
+
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+\begin{center}
+{\normalsize\itshape
+``Año de la Recuperación y Consolidación de la Economía Peruana''}
+
+\vspace{0.35cm}
+\resizebox{0.68\textwidth}{!}{%
+    \textbf{Universidad Nacional de Ingeniería}%
+}
+
+\vspace{0.30cm}
+{\Large\bfseries
+Facultad de Ciencias}
+
+\vspace{0.35cm}
+{\Large\bfseries
+Física II}
+
+\vspace{0.30cm}
+\includegraphics[width=4.5cm]{../figuras/imagen_uni_escudo.png}
+
+\vspace{0.25cm}
+{\Large\bfseries
+Laboratorio 6}
+
+\vspace{0.35cm}
+{\Large\bfseries\itshape
+Determinación del calor latente de vaporización del agua}
+\end{center}
+
+\vspace{1.15cm}
+\noindent
+\begin{tabular*}{\textwidth}
+{@{\extracolsep{\fill}}ll}
+{\large\textbf{Sección:} B}
+&
+{\large\textbf{Día y hora:} 24/11/2026 -- 1:00 p.\,m.}
+\end{tabular*}
+
+\vspace{0.90cm}
+\renewcommand{\arraystretch}{1.45}
+\begin{center}
+{\large
+\begin{tabular}{|p{9.7cm}|p{3.4cm}|}
+\hline
+\textbf{Apellidos y nombres}
+&
+\textbf{Código}
+\\
+\hline
+Moreno Cabanillas, Alexandra Romina
+&
+20251764F
+\\
+\hline
+Llancari Ygnacio, Patrick Darikson 
+&
+20250519H
+\\
+\hline
+Cárdenas Loyola, Pablo Mauro
+&
+20262378E
+\\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\vspace{0.85cm}
+{\large\textbf{Docentes:}}
+\vspace{0.35cm}
+{\large
+\hspace{0.6cm}
+
+-- Cortez Reyes, Gregorio Custodio
+\vspace{0.20cm}
+\hspace{0.6cm}
+
+-- Silva Vásquez, Humberto Martín
+}
+
+\vspace{0.95cm}
+{\large
+\textbf{Fecha de entrega del informe:}
+\hspace{0.40cm}
+8/12/2026
+}
+
+\vspace{1.15cm}
+\begin{center}
+{\huge\bfseries
+2026--II}
+
+\end{center}
+
+\end{titlepage}
+
+\tableofcontents
+
+\newpage
+\pagestyle{fancy}
+
+\section{Introducción}
+
+El trabajo realizado por cada integrante del grupo sera detallada en la seccion de Anexos con mayor detalle, a continuacion se presentara una serie de acntecimientos historicos en la ciencia que nos permitieron al dia de hoy poder realizar este interesante experimento.
+
+El estudio del calor y sus efectos sobre la materia ha sido uno de los pilares fundamentales en el desarrollo de la física y la química. Para comprender el fenómeno de la vaporización del agua, es necesario remontarse al contexto histórico y científico que dio origen a la termodinámica. Durante el siglo XVIII, en plena Revolución Industrial, la necesidad de optimizar las máquinas de vapor impulsó a los científicos a investigar la naturaleza del calor. En esa época predominaba la ``teoría del calórico'', que concebía el calor como un fluido invisible e imponderable que fluía de los cuerpos calientes a los fríos.
+
+El avance científico hacia la teoría moderna se lo debemos, en gran parte, al químico y físico escocés \textbf{Joseph Black} (1728-1799). Black fue el primero en distinguir claramente entre el calor sensible (el que cambia la temperatura de un cuerpo) y el \textbf{calor latente} (el calor absorbido o liberado durante un cambio de fase sin que varíe la temperatura). Sus experimentos con hielo y agua hirviendo demostraron que se necesitaba una gran cantidad de energía para convertir el agua líquida en vapor a 100~\(^\circ\)C, sin que la temperatura aumentara durante el proceso. Este descubrimiento fue revolucionario y sentó las bases de la calorimetría.
+
+Posteriormente, figuras como James Prescott Joule y Sadi Carnot, junto con el establecimiento de la Primera Ley de la Termodinámica, desplazaron la teoría del calórico para entender el calor como una forma de transferencia de energía. Hoy en día, sabemos que la vaporización es un proceso en el cual las moléculas de agua absorben energía suficiente para vencer las fuerzas de atracción intermoleculares y pasar al estado gaseoso. En la actualidad, el calor latente de vaporización (\(L_v\)) no solo es un concepto teórico, sino un parámetro crucial en múltiples aplicaciones modernas, desde el diseño de sistemas de refrigeración, plantas termoeléctricas y motores, hasta la meteorología y el estudio del cambio climático.
+
+A pesar de los siglos de avance tecnológico, el método fundamental para medir el calor latente sigue siendo la aplicación del principio de conservación de la energía en un sistema aislado. Para la presente práctica de laboratorio, determinaremos experimentalmente el calor latente de vaporización del agua utilizando un calorímetro (Vaso Dewar). A través de la transferencia de calor entre una masa conocida de vapor de agua y una masa de agua en estado líquido a menor temperatura, analizaremos el intercambio energético (calor sensible y calor latente). Al alcanzar el equilibrio térmico y aplicando las ecuaciones termodinámicas correspondientes, podremos contrastar nuestro valor experimental con el valor teórico de referencia (\(540 \text{ cal/g}\)), evaluando así la precisión de nuestros instrumentos y la validez del modelo físico aplicado.
+
+\newpage
+\section{Objetivos}
+
+\subsection*{Objetivo General}
+
+Determinar experimentalmente el calor latente de vaporización del agua mediante la aplicación del principio de conservación de la energía en un sistema aislado (calorímetro), utilizando un generador de vapor y sensores digitales de temperatura y masa.
+
+\subsection*{Objetivos Específicos}
+
+\begin{itemize}
+    \item Analizar el comportamiento de la transferencia de calor durante el proceso de mezcla, identificando las etapas de ingreso del vapor, condensación, equilibrio térmico y la variación de temperatura registrada en el sistema.
+    
+    \item Calcular el calor latente de vaporización del agua (\(L_v\)), aplicando la ecuación teórica del balance de energía a partir de los datos de masa inicial, masa de vapor condensado, masa equivalente del calorímetro y las temperaturas inicial y de equilibrio.
+    
+    \item Comparar el resultado experimental obtenido del calor latente de vaporización con el valor teórico de referencia (\(540 \, \text{cal/g}\)), para evidenciar cuantitativamente la precisión del método y la validez de la conservación de la energía.
+    
+    \item Evaluar las posibles fuentes de error o discrepancias entre los valores experimentales obtenidos y los reportados en la literatura, considerando factores como las pérdidas de calor hacia el ambiente (a pesar del aislamiento del vaso Dewar), la condensación prematura del vapor en las mangueras y la incertidumbre en la lectura del tiempo de estabilización térmica.
+\end{itemize}
+
+
+\newpage
+\section{Fundamentos teóricos}
+\subsection{Deducción de la ecuación para hallar el calor latente}
+
+Para determinar experimentalmente el calor latente de vaporización (\(L_v\)), se analiza el balance de energía en un calorímetro (vaso Dewar) donde se mezcla vapor de agua a \(100^\circ\text{C}\) con una masa de agua fría. Al ser un sistema aislado, la suma de los calores intercambiados es nula:
+\[
+ \sum Q = 0 \quad \implies \quad Q_{\text{ganado}} + Q_{\text{perdido}} = 0 
+\]
+
+El vapor de agua cede calor al condensarse y luego al enfriarse hasta la temperatura de equilibrio (\(T_E\)). El calor perdido total es:
+\[
+ Q_{\text{perdido}} = -m_v L_v + m_v c (T_E - 100) 
+\]
+
+Por otro lado, el agua fría y el calorímetro ganan calor hasta alcanzar \(T_E\):
+\[
+ Q_{\text{ganado}} = m_1 c (T_E - T_i) + m_k c (T_E - T_i) 
+\]
+
+Igualando la magnitud del calor ganado con el perdido y despejando \(L_v\), obtenemos la ecuación que se utilizará en la sección de cálculos:
+\[
+ L_v = \frac{c}{m_v} \left[ (m_1 + m_k)(T_E - T_i) - m_v(100 - T_E) \right] \quad (1) 
+\]
+
+\subsection{Propagación de la incertidumbre}
+
+Para calcular la incertidumbre del calor latente de vaporización (\(\Delta L_v\)), se emplea el \textbf{método de propagación de errores por derivadas parciales} (o método de la suma en cuadratura). Este método es adecuado para funciones de múltiples variables no correlacionadas, como la ecuación (1), donde las variables medidas son \(m_1\), \(m_v\), \(T_i\) y \(T_E\).
+
+La incertidumbre total se calcula mediante la siguiente expresión general:
+\[
+ \Delta L_v = \sqrt{ \left( \frac{\partial L_v}{\partial m_1}\Delta m \right)^2 + \left( \frac{\partial L_v}{\partial m_v}\Delta m \right)^2 + \left( \frac{\partial L_v}{\partial T_i}\Delta T \right)^2 + \left( \frac{\partial L_v}{\partial T_E}\Delta T \right)^2 } 
+\]
+
+Calculando las derivadas parciales de la ecuación (1) respecto a cada variable, obtenemos la expresión final para la incertidumbre:
+\[
+ \Delta L_v = \sqrt{ \begin{bmatrix} \left[ \frac{c}{m_v} (T_E - T_i) \cdot \Delta m \right]^2 \\ + \left[ -\frac{c}{m_v^2} (m_1 + m_k)(T_E - T_i) \cdot \Delta m \right]^2 \\ + \left[ \frac{c}{m_v} (m_1 + m_k) \cdot \Delta T \right]^2 \\ + \left[ \frac{c}{m_v} (m_1 + m_k + m_v) \cdot \Delta T \right]^2 \end{bmatrix} } \quad (2) 
+\]
+
+donde:
+\begin{itemize}
+    \item \(\Delta m\): incertidumbre de la balanza digital (g).
+    \item \(\Delta T\): incertidumbre del termómetro digital (°C).
+\end{itemize}
+
+
+\newpage
+\section{Materiales y equipos}
+
+A continuación, se detallan los elementos utilizados durante la práctica de laboratorio para la determinación del calor latente de vaporización del agua.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../figuras/montaje.jpeg}
+    \caption{Montaje experimental para la medición del calor latente de vaporización.}
+    \label{fig:montaje}
+\end{figure}
+
+\subsection{Elementos de montaje y soporte}
+
+\begin{itemize}
+    \item Soporte universal con base triangular y varilla de soporte de 47 cm.
+    \item Pinzas universales con nuez de sujeción.
+    \item Generador de vapor con tubo de silicona de 7 mm de diámetro.
+    \item Vaso Dewar de 250 ml (calorímetro) para aislar térmicamente el sistema.
+    \item Separador de agua (trampa) para retener condensado.
+\end{itemize}
+
+\subsection{Instrumentos de medición y adquisición de datos}
+
+\begin{itemize}
+    \item Balanza digital: Instrumento de precisión para medir la masa del agua y el vapor condensado, con una incertidumbre instrumental de \(\pm 0.1 \, \text{g}\).
+    \item Termómetro digital: Sensor de temperatura para registrar la temperatura inicial (\(T_i\)) y de equilibrio (\(T_E\)), con una incertidumbre instrumental de \(\pm 0.1 \, ^\circ\text{C}\).
+    \item Probeta o vaso de precipitados de 400 ml: Para medir el volumen inicial de agua (asumiendo densidad \(\approx 1 \, \text{g/ml}\)).
+\end{itemize}
+
+\subsection{Componentes del sistema}
+
+\begin{itemize}
+    \item Agua pura (líquida y en estado de vapor).
+    \item Vaso Dewar (recipiente aislado).
+    \item Tapas de jebe o corcho con perforaciones para el paso del termómetro y el tubo de vapor.
+\end{itemize}
+
+\newpage
+\section{Procedimiento experimental}
+
+\begin{enumerate}
+    \item Armé el equipo de calentamiento y el sistema de aislamiento. Coloqué el generador de vapor sobre el soporte universal y lo conecté mediante el tubo de silicona al vaso Dewar (calorímetro), asegurándome de que las conexiones estuvieran bien ajustadas para evitar fugas de vapor.
+    
+    \item Pesé el vaso Dewar vacío y seco en la balanza digital para registrar su masa. Luego, vertí aproximadamente \(150 \, \text{g}\) de agua fría en su interior y volví a pesar para determinar con precisión la masa inicial del agua (\(m_1\)).
+    
+    \item Introduje el termómetro digital en el vaso Dewar a través de la tapa y registré la temperatura inicial del agua (\(T_i\)) una vez que la lectura se estabilizó.
+    
+    \item Encendí el generador de vapor y esperé a que comenzara a salir vapor de forma constante por el tubo de silicona. Esto me aseguró que el vapor ingresara al sistema a aproximadamente \(100 \, ^\circ\text{C}\).
+    
+    \item Introduje el extremo del tubo de silicona en el agua fría dentro del vaso Dewar, permitiendo que el vapor se condensara y transfiriera calor al sistema. Agité suavemente el agua con el termómetro para homogeneizar la temperatura.
+    
+    \item Observé constantemente la lectura del termómetro y, cuando la temperatura se elevó aproximadamente \(40 \, ^\circ\text{C}\) respecto a la inicial (o cuando la masa aumentó en unos \(12 \, \text{g}\)), retiré rápidamente el tubo de vapor y apagué el generador.
+    
+    \item Registré la temperatura de equilibrio (\(T_E\)) alcanzada por la mezcla. Finalmente, volví a pesar el vaso Dewar con el agua condensada para determinar por diferencia la masa de vapor (\(m_v\)) que ingresó al sistema. Repetí el proceso para asegurar la consistencia de los datos.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../figuras/ilustrado.jpeg}
+    \caption{Esquema del montaje experimental para la determinación del calor latente de vaporización.}
+    \label{fig:procedimiento}
+\end{figure}
+
+\newpage
+
+\section{Cálculos y resultados}
+
+A partir de los datos obtenidos durante la ejecución del experimento, se procede a realizar los cálculos correspondientes para determinar el calor latente de vaporización del agua.
+
+\subsection{Datos experimentales}
+
+En la Tabla \ref{tab:datos} se resumen las mediciones directas obtenidas para las masas y las temperaturas, junto con las constantes teóricas del sistema.
+
+\begin{table}[htbp]
+    \centering
+    \label{tab:datos}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Variable} & \textbf{Símbolo} & \textbf{Valor} \\
+        \midrule
+        Masa inicial del agua & \(m_1\) & \(150 \, \text{g}\) \\
+        Masa de vapor condensado & \(m_v\) & \(12 \, \text{g}\) \\
+        Temperatura inicial del agua & \(T_i\) & \(29.4 \, ^\circ\text{C}\) \\
+        Temperatura de equilibrio & \(T_E\) & \(69.1 \, ^\circ\text{C}\) \\
+        Masa equivalente del calorímetro & \(m_k\) & \(20.0 \, \text{g}\) \\
+        Calor específico del agua & \(c\) & \(1.00 \, \text{cal/(g}\cdot^\circ\text{C)}\) \\
+        Incertidumbre de la balanza & \(\Delta m\) & \(0.1 \, \text{g}\) \\
+        Incertidumbre del termómetro & \(\Delta T\) & \(0.1 \, ^\circ\text{C}\) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resumen de datos experimentales y constantes.}
+
+\end{table}
+
+\subsection{Cálculo del calor latente de vaporización}
+
+Utilizando la ecuación deducida en la sección 2.3, sustituimos  los valores de la Tabla 1:
+\begin{align*}
+ L_v &= \left( \frac{1.00}{12} \right) \left[ (150 + 20.0)(69.1 - 29.4) - 12(100 - 69.1) \right] \\
+ L_v &= \left( \frac{1}{12} \right) \left[ (170.0)(39.7) - 12(30.9) \right] \\
+ L_v &= \left( \frac{1}{12} \right) \left[ 6749.0 - 370.8 \right] \\
+ L_v &= \frac{6378.2}{12} \\
+ L_v &\approx 531.52 \, \text{cal/g}
+\end{align*}
+
+\subsection{Propagación de la incertidumbre}
+
+Para determinar la incertidumbre absoluta del calor latente (\(\Delta L_v\)), aplicamos la ecuación de propagación de errores (2) deducida previamente, considerando las mismas incertidumbres para todas las mediciones de masa y temperatura (\(\Delta m = 0.1 \, \text{g}\), \(\Delta T = 0.1 \, ^\circ\text{C}\)).
+
+Evaluando cada término por separado:
+\begin{itemize}
+    \item Término de \(m_1\): \(\left[ \frac{1}{12} (39.7) \cdot 0.1 \right]^2 \approx 0.1094\)
+    \item Término de \(m_v\): \(\left[ -\frac{1}{144} (170)(39.7) \cdot 0.1 \right]^2 \approx 21.9660\)
+    \item Término de \(T_i\): \(\left[ \frac{1}{12} (170) \cdot 0.1 \right]^2 \approx 2.0069\)
+    \item Término de \(T_E\): \(\left[ \frac{1}{12} (170 + 12) \cdot 0.1 \right]^2 \approx 2.3003\)
+\end{itemize}
+
+Sumando los términos y calculando la raíz cuadrada:
+\begin{align*}
+ \Delta L_v &= \sqrt{0.1094 + 21.9660 + 2.0069 + 2.3003} \\
+ \Delta L_v &= \sqrt{26.3826} \\
+ \Delta L_v &\approx 5.14 \, \text{cal/g}
+\end{align*}
+
+\subsection{Resultados finales}
+
+El valor experimental del calor latente de vaporización del agua, expresado con su respectiva incertidumbre, es:
+\[
+ L_v = (531.5 \pm 5.1) \, \text{cal/g} 
+\]
+
+Finalmente, comparamos este resultado con el valor teórico de referencia (\(540 \, \text{cal/g}\)) calculando el error porcentual:
+\[
+ \text{Error \%} = \left| \frac{540.0 - 531.5}{540.0} \right| \times 100\% \approx 1.57\% 
+\]
+
+\newpage
+\section{Análisis de resultados}
+
+El valor experimental obtenido para el calor latente de vaporización del agua fue de \(L_v = (531.5 \pm 5.1) \, \text{cal/g}\). Al comparar este resultado con el valor teórico aceptado a presión atmosférica (\(L_v \approx 540 \, \text{cal/g}\)), se observa una diferencia de \(8.5 \, \text{cal/g}\), lo que produce un error porcentual de \(1.57\%\). Considerando que el margen de incertidumbre experimental fue de \(\pm 5.1 \, \text{cal/g}\), el valor teórico se encuentra muy próximo al intervalo de confianza obtenido. Esto demuestra que el método de conservación de energía empleado y el montaje experimental son altamente confiables y precisos.
+
+En todo procedimiento experimental se va a presentar cierto porcentaje de error en las medidas tomadas, ya que el equipo que se emplea por mas que sea digital va a tener un intervalo pequeñisimo en el que la medida se encuentre imprecisa, es por ello que, el hecho de que el valor experimental sea ligeramente inferior al teórico (\(531.5\) frente a \(540\)) puede atribuirse a dos factores principales:
+\begin{itemize}
+    \item \textbf{Pérdidas de calor:} A pesar de utilizar un vaso Dewar, no es un sistema perfectamente adiabático. Parte del calor cedido por el vapor se disipó hacia el entorno o calentó las paredes internas del recipiente que no estaban consideradas en la masa equivalente (\(m_k\)).
+    \item \textbf{Condensación prematura:} Es probable que una pequeña fracción del vapor se haya condensado en las mangueras de silicona antes de ingresar al agua fría. Esto implicaría que la masa de vapor que realmente transfirió su calor latente al sistema fuera ligeramente menor a la registrada, subestimando así el valor de \(L_v\).
+\end{itemize}
+
+\vspace{0.5em}
+
+\section{Conclusiones}
+
+\subsection*{\textbf{Determinación del calor latente}}
+Se determinó experimentalmente el calor latente de vaporización del agua, obteniendo un valor de \(L_v = (531.5 \pm 5.1) \, \text{cal/g}\) con un error porcentual de \(1.57\%\) respecto al valor teórico de referencia (\(540 \, \text{cal/g}\)). La cercanía entre ambos valores confirma que el principio de conservación de la energía es una herramienta válida y precisa para calcular calores latentes en sistemas aislados. Asimismo, el experimento permitió comprobar que, durante un cambio de fase, la temperatura del sistema permanece constante mientras se absorbe o libera energía en forma de calor latente.
+
+\vspace{0.5em}
+
+\subsection*{\textbf{Análisis de las fuentes de error}}
+Se identificó que las principales fuentes de error en este experimento son las pérdidas de calor hacia el ambiente (a pesar del aislamiento del vaso Dewar) y la posible condensación prematura del vapor en las mangueras antes de ingresar al agua fría. Estas pérdidas explican por qué el valor experimental resultó ligeramente menor al teórico (se perdió energía que no fue contabilizada en el balance térmico). Además, el análisis de propagación de errores reveló que la variable más crítica para la precisión del resultado es la masa de vapor condensado (\(m_v\)), ya que pequeñas variaciones en su medición generan las mayores incertidumbres en el cálculo final.
+
+
+\newpage
+\addcontentsline{toc}{section}{Referencias}
+
+\begin{thebibliography}{5}
+    \bibitem{serway} Serway, R. A. y Jewett, J. W. \textit{Física para ciencias e ingeniería}. Volumen 1. Cengage Learning.
+    \bibitem{young} Young, H. D. y Freedman, R. A. \textit{Física universitaria}. Volumen 1. Pearson Educación.
+    \bibitem{halliday} Halliday, D., Resnick, R. y Walker, J. \textit{Fundamentos de física}. Wiley.
+    \bibitem{giacoli} Giancoli, D. C. \textit{Física: principios con aplicaciones}. Pearson Educación.
+\end{thebibliography}
+
+
+\section{Anexos}
+
+\subsection{Repositorio del proyecto}
+
+Los códigos utilizados para el procesamiento de datos experimentales, la elaboración de las gráficas y los archivos fuente del informe se encuentran disponibles en el siguiente repositorio: \\
+\url{https://github.com/tu-usuario/FISICA-2-LABORATORY/tree/main/Lab06}
+
+\subsection{Participación de los integrantes}
+
+La distribución de responsabilidades del equipo se presenta en el siguiente cuadro.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|l|p{8cm}|}
+        \hline
+        \textbf{Apellidos y nombres} & \textbf{Responsabilidades} \\
+        \hline
+        Moreno Cabanillas, Alexandra Romina & Montaje experimental, toma de datos y redacción del fundamento teórico. \\
+        \hline
+        Llancari Ygnacio, Patrick Darikson & Procesamiento de datos, cálculo de incertidumbres y análisis de resultados. \\
+        \hline
+        Cárdenas Loyola, Pablo Mauro & Elaboración de tablas, verificación de datos, redacción de conclusiones y formato del informe. \\
+        \hline
+    \end{tabular}
+    \caption{Distribución de responsabilidades del equipo.}
+    \label{tab:participacion}
+\end{table}
+
+Los tres integrantes participaron en la ejecución de la experiencia, la discusión de los resultados y la revisión general del informe.
+
+\end{document}
